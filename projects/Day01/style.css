@@ -1,0 +1,65 @@
+body {
+  background-color: #f0f0f0d2;
+  margin: 0;
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+h2 {
+  color: #555;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+.expense-tracker {
+  max-width: 600px;
+  height: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+#expense-name,
+#expense-amount {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.btn.btn-primary {
+  width: 100%;
+  padding: 10px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#expense-list {
+  list-style-type: none;
+}
+#expense-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+#expense-list h3 {
+  margin: 2%;
+  font-size: 16px;
+  padding: 5px;
+  text-align: center;
+}
+#expense-list li button {
+  background-color: #d94b41;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
