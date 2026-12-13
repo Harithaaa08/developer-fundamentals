@@ -1,45 +1,71 @@
-let display = document.querySelector(".value input");
+let expressionDisplay = document.getElementById("expression");
 let numbers = document.querySelectorAll(".number");
-
-numbers.forEach((number) => {
-  number.addEventListener("click", () => {
-    display.value += number.textContent;
-  });
-});
-let clear = document.getElementById("allclear");
-clear.addEventListener("click", () => {
-  display.value = "";
-});
-let deleteBtn = document.getElementById("delete");
-deleteBtn.addEventListener("click", () => {
-  display.value = display.value.slice(0, -1);
-});
+let resultDisplay = document.getElementById("result");
 
 let operators = document.querySelectorAll(".operator");
 let firstNumber = null;
 let selectedOperator = "";
 let secondNumber = null;
+let runningResult = null;
+let currentNumber = null;
+
+numbers.forEach((number) => {
+  number.addEventListener("click", () => {
+    expressionDisplay.textContent += number.textContent;
+    resultDisplay.textContent = expressionDisplay.textContent;
+    currentNumber = parseFloat(expressionDisplay.textContent);
+  });
+});
+let currentExpression = "";
+
+let clear = document.getElementById("allclear");
+clear.addEventListener("click", () => {
+  expressionDisplay.textContent = "";
+  resultDisplay.textContent = "";
+});
+let deleteBtn = document.getElementById("delete");
+deleteBtn.addEventListener("click", () => {
+  expressionDisplay.textContent = expressionDisplay.textContent.slice(0, -1);
+});
 
 operators.forEach((operator) => {
   operator.addEventListener("click", () => {
-    firstNumber = parseFloat(display.value);
+    firstNumber = parseFloat(expressionDisplay.textContent);
+    currentNumber = firstNumber;
     selectedOperator = operator.textContent;
-    display.value = "";
+    currentExpression =
+      expressionDisplay.textContent + " " + selectedOperator + " ";
+    expressionDisplay.textContent = currentExpression;
   });
+});
+
+let decimalBtn = document.querySelector(".decimal");
+decimalBtn.addEventListener("click", () => {
+  if (!expressionDisplay.textContent.includes(".")) {
+    expressionDisplay.textContent += ".";
+  }
 });
 
 let equalBtn = document.getElementById("total");
 equalBtn.addEventListener("click", () => {
-  secondNumber = parseFloat(display.value);
+  secondNumber = parseFloat(expressionDisplay.textContent);
+  if (isNaN(firstNumber) || isNaN(secondNumber)) {
+    expressionDisplay.textContent = "Error: Invalid input";
+    return;
+  }
   if (selectedOperator === "+") {
-    display.value = firstNumber + secondNumber;
+    resultDisplay.textContent = firstNumber + secondNumber;
   } else if (selectedOperator === "-") {
-    display.value = firstNumber - secondNumber;
+    resultDisplay.textContent = firstNumber - secondNumber;
   } else if (selectedOperator === "*") {
-    display.value = firstNumber * secondNumber;
+    resultDisplay.textContent = firstNumber * secondNumber;
   } else if (selectedOperator === "%") {
-    display.value = firstNumber % secondNumber;
+    resultDisplay.textContent = firstNumber % secondNumber;
   } else if (selectedOperator === "/") {
-    display.value = firstNumber / secondNumber;
+    if (secondNumber === 0) {
+      expressionDisplay.textContent = "Error: Division by zero";
+      return;
+    }
+    resultDisplay.textContent = firstNumber / secondNumber;
   }
 });
