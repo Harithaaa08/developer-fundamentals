@@ -1,71 +1,147 @@
 let expressionDisplay = document.getElementById("expression");
 let numbers = document.querySelectorAll(".number");
 let resultDisplay = document.getElementById("result");
-
 let operators = document.querySelectorAll(".operator");
-let firstNumber = null;
-let selectedOperator = "";
-let secondNumber = null;
-let runningResult = null;
-let currentNumber = null;
 
+let currentInput = "";
+let currentOperation = "";
+let previousInput = "";
+let resultCalculated = false;
+
+// Number buttons
 numbers.forEach((number) => {
   number.addEventListener("click", () => {
-    expressionDisplay.textContent += number.textContent;
-    resultDisplay.textContent = expressionDisplay.textContent;
-    currentNumber = parseFloat(expressionDisplay.textContent);
+    if (resultCalculated) {
+      currentInput = "";
+      previousInput = "";
+      currentOperation = "";
+      resultCalculated = false;
+    }
+
+    currentInput += number.textContent;
+
+    expressionDisplay.textContent = currentOperation
+      ? previousInput + " " + currentOperation + " " + currentInput
+      : currentInput;
+
+    resultDisplay.textContent = currentInput;
   });
 });
-let currentExpression = "";
 
+// All Clear
 let clear = document.getElementById("allclear");
+
 clear.addEventListener("click", () => {
+  currentInput = "";
+  previousInput = "";
+  currentOperation = "";
+  resultCalculated = false;
+
   expressionDisplay.textContent = "";
   resultDisplay.textContent = "";
 });
+
+// Delete
 let deleteBtn = document.getElementById("delete");
+
 deleteBtn.addEventListener("click", () => {
-  expressionDisplay.textContent = expressionDisplay.textContent.slice(0, -1);
+  if (resultCalculated) return;
+
+  currentInput = currentInput.slice(0, -1);
+
+  expressionDisplay.textContent = currentOperation
+    ? previousInput + " " + currentOperation + " " + currentInput
+    : currentInput;
+
+  resultDisplay.textContent = currentInput;
 });
 
+// Operator buttons
 operators.forEach((operator) => {
   operator.addEventListener("click", () => {
-    firstNumber = parseFloat(expressionDisplay.textContent);
-    currentNumber = firstNumber;
-    selectedOperator = operator.textContent;
-    currentExpression =
-      expressionDisplay.textContent + " " + selectedOperator + " ";
-    expressionDisplay.textContent = currentExpression;
+    if (currentInput === "" && previousInput === "") return;
+
+    if (resultCalculated) {
+      currentInput = previousInput;
+      resultCalculated = false;
+    }
+
+    if (currentInput === "") return;
+
+    previousInput = currentInput;
+    currentInput = "";
+    currentOperation = operator.textContent;
+
+    expressionDisplay.textContent =
+      previousInput + " " + currentOperation + " ";
   });
 });
 
+// Decimal button
 let decimalBtn = document.querySelector(".decimal");
+
 decimalBtn.addEventListener("click", () => {
-  if (!expressionDisplay.textContent.includes(".")) {
-    expressionDisplay.textContent += ".";
+  if (resultCalculated) {
+    currentInput = "";
+    previousInput = "";
+    currentOperation = "";
+    resultCalculated = false;
+  }
+
+  if (!currentInput.includes(".")) {
+    currentInput += ".";
+
+    expressionDisplay.textContent = currentOperation
+      ? previousInput + " " + currentOperation + " " + currentInput
+      : currentInput;
+
+    resultDisplay.textContent = currentInput;
   }
 });
 
-let equalBtn = document.getElementById("total");
-equalBtn.addEventListener("click", () => {
-  secondNumber = parseFloat(expressionDisplay.textContent);
-  if (isNaN(firstNumber) || isNaN(secondNumber)) {
-    expressionDisplay.textContent = "Error: Invalid input";
+// Calculate result
+function calculateResult() {
+  if (previousInput === "" || currentOperation === "" || currentInput === "") {
     return;
   }
-  if (selectedOperator === "+") {
-    resultDisplay.textContent = firstNumber + secondNumber;
-  } else if (selectedOperator === "-") {
-    resultDisplay.textContent = firstNumber - secondNumber;
-  } else if (selectedOperator === "*") {
-    resultDisplay.textContent = firstNumber * secondNumber;
-  } else if (selectedOperator === "%") {
-    resultDisplay.textContent = firstNumber % secondNumber;
-  } else if (selectedOperator === "/") {
-    if (secondNumber === 0) {
-      expressionDisplay.textContent = "Error: Division by zero";
+
+  let prev = parseFloat(previousInput);
+  let curr = parseFloat(currentInput);
+  let result;
+
+  if (currentOperation === "+") {
+    result = prev + curr;
+  } else if (currentOperation === "-") {
+    result = prev - curr;
+  } else if (currentOperation === "*") {
+    result = prev * curr;
+  } else if (currentOperation === "%") {
+    result = prev % curr;
+  } else if (currentOperation === "/") {
+    if (curr === 0) {
+      resultDisplay.textContent = "Error: Division by zero";
       return;
     }
-    resultDisplay.textContent = firstNumber / secondNumber;
+
+    result = prev / curr;
+  } else {
+    return;
   }
+
+  expressionDisplay.textContent =
+    previousInput + " " + currentOperation + " " + currentInput + " =";
+
+  resultDisplay.textContent = result;
+
+  previousInput = String(result);
+  currentInput = "";
+  currentOperation = "";
+  resultCalculated = true;
+}
+
+// Equal button
+let equalBtn = document.getElementById("total");
+
+equalBtn.addEventListener("click", () => {
+  calculateResult();
 });
