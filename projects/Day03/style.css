@@ -1,0 +1,67 @@
+body {
+  background-color: black;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.gameplace {
+  background-color: brown;
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+  padding: 30px;
+  box-sizing: border-box;
+}
+.gameplace h1 {
+  font-family: "Courier New", Courier, monospace;
+}
+.gameplace .number {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  color: #1f2937;
+  background-color: #ffffff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.gameplace .guess {
+  border: none;
+  margin-top: 8px;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.gameplace .guess:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px) scale(1.03);
+}
+.gameplace .refresh {
+  border: none;
+  margin-top: 8px;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.gameplace .refresh:hover {
+  background-color: #4cd81d;
+  transform: translateY(-2px) scale(1.03);
+}
